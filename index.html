@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Number Manager</title>
+  <meta name="description" content="Personal Number Organizer">
+  <meta name="theme-color" content="#101522">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="brand">
+        <div class="logo"><span>NM</span></div>
+        <div>
+          <h1>Number Manager</h1>
+          <p>PERSONAL NUMBER ORGANIZER</p>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+    </header>
+
+    <section class="welcome">
+      <p>WELCOME BACK</p>
+      <h2>Your Number Dashboard</h2>
+      <span>Organize and manage your personal number collection.</span>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span>Total Numbers</span>
+        <strong id="totalCount">100</strong>
+      </div>
+      <div class="stat-card">
+        <span>Favorites</span>
+        <strong id="favoriteCount">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>History</span>
+        <strong id="historyCount">0</strong>
+      </div>
+    </section>
+
+    <section class="selected-card">
+      <p>SELECTED NUMBER</p>
+      <h2 id="result">--</h2>
+      <span id="selectedInfo">No number selected</span>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h3>Number Collection</h3>
+        <span>00 – 99</span>
+      </div>
+
+      <input
+        type="search"
+        id="search"
+        placeholder="Search number..."
+        maxlength="2"
+        inputmode="numeric"
+        autocomplete="off"
+      >
+
+      <div class="number-grid" id="numberGrid"></div>
+      <div class="empty hidden" id="noResults">No matching numbers found.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h3>My Favorites</h3>
+        <span id="favoriteLabel">0 items</span>
+      </div>
+      <div class="simple-list" id="favoriteList"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h3>Selection History</h3>
+        <button class="text-btn" id="clearHistory">Clear History</button>
+      </div>
+      <div class="simple-list" id="historyList"></div>
+    </section>
+
+    <section class="section tools">
+      <h3>Management Tools</h3>
+
+      <button class="action-btn" id="resetBtn">Reset Selection</button>
+      <button class="action-btn secondary" id="exportBtn">Export Backup</button>
+      <button class="action-btn secondary" id="importBtn">Import Backup</button>
+
+      <input
+        type="file"
+        id="importFile"
+        accept=".json,application/json"
+        hidden
+      >
+
+      <button class="action-btn danger-outline" id="clearAllBtn">
+        Clear All Saved Data
+      </button>
+    </section>
+
+    <footer>
+      <p>NUMBER MANAGER</p>
+      <span>Personal Number Organizer · Version 1.1</span>
+    </footer>
+
+  </div>
+
+  <script src="./script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(() => console.log("Number Manager is ready offline."))
+          .catch(error => console.error("Service Worker:", error));
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#101522"/>
+  <rect x="55" y="55" width="402" height="402" rx="75" fill="#ff5364"/>
+  <text x="256" y="285"
+        text-anchor="middle"
+        font-family="Arial"
+        font-size="150"
+        font-weight="bold"
+        fill="#ffffff">NM</text>
+  <text x="256" y="355"
+        text-anchor="middle"
+        font-family="Arial"
+        font-size="35"
+        font-weight="bold"
+        fill="#ffffff">MANAGER</text>
+</svg>
